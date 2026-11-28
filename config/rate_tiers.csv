@@ -1,0 +1,12 @@
+# Rate Tiers Configuration for Electricity Billing System
+# Format: Category,TierNumber,MinUnits,MaxUnits,RatePerUnit,FixedCharge,TaxPercentage
+# Note: Use -1 or INF for MaxUnits in the highest tier to indicate unlimited/above.
+Domestic,1,0,100,3.00,50.00,5.0
+Domestic,2,100,300,4.50,50.00,5.0
+Domestic,3,300,500,6.50,50.00,5.0
+Domestic,4,500,-1,8.00,50.00,5.0
+Commercial,1,0,100,5.50,150.00,10.0
+Commercial,2,100,300,7.50,150.00,10.0
+Commercial,3,300,500,10.00,150.00,10.0
+Commercial,4,500,-1,13.00,150.00,10.0
+

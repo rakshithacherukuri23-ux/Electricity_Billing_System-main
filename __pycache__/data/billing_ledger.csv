@@ -1,0 +1,1 @@
+RecordID,InvoiceNumber,MeterNumber,CustomerName,Category,BillingMonth,PreviousReading,CurrentReading,UnitsConsumed,EnergyCharges,FixedCharge,TaxAmount,TotalPayable,PromptPayAmount,LatePayAmount,CreatedAt,Status

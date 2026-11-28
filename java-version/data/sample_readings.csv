@@ -1,0 +1,10 @@
+# Voltaic Power & Utilities - Customer Meter Readings Dataset
+# Format: MeterNumber,CustomerName,Category(Domestic/Commercial),UnitsConsumed,BillingMonth
+MTR-1001,John Doe,Domestic,85,October 2026
+MTR-1002,Apex Manufacturing Ltd,Commercial,650,October 2026
+MTR-1003,Priya Sharma,Domestic,245,October 2026
+MTR-1004,City Supermarket,Commercial,320,October 2026
+MTR-1005,Michael Brown,Domestic,520,October 2026
+MTR-1006,TechnoSoft IT Park,Commercial,1250,October 2026
+MTR-1007,Oakridge Medical Center,Commercial,980,October 2026
+MTR-1008,Elena Rostova,Domestic,175,October 2026

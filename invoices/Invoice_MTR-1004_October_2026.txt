@@ -1,0 +1,32 @@
+==========================================================================
+                   VOLTAIC ENERGY & UTILITIES CORPORATION                 
+             OFFICIAL ELECTRICITY BILL & SMART GRID STATEMENT             
+==========================================================================
+Invoice Number: INV-DOM-01019            Invoice Date: 09-Nov-2026
+Meter Serial  : MTR-1004                 Payment Due : 24-Nov-2026
+Customer Name : City Supermarket         Billing Month: October 2026
+Tariff Class  : Domestic                 Total Units  : 320.00 kWh
+Grid Feeder   : Substation 04 North Circuit  Power Factor : 0.98 (Optimal)
+==========================================================================
+PROGRESSIVE TIER CONSUMPTION BREAKDOWN:
+--------------------------------------------------------------------------
+Consumption Slab               Units Billed      Rate/Unit     Amount ($)
+--------------------------------------------------------------------------
+Tier 1 (0 - 100 units)               100.00           3.00         300.00
+Tier 2 (100 - 300 units)             200.00           4.50         900.00
+Tier 3 (300 - 500 units)              20.00           6.50         130.00
+Tier 4 (> 500 units)                   0.00           8.00           0.00
+--------------------------------------------------------------------------
+Energy Charges Subtotal:                                          1330.00
+Base Service / Fixed Infrastructure:                                50.00
+Subtotal before Regulatory Taxes:                                 1380.00
+Electricity Duty / Tax (5.0%):                                      69.00
+==========================================================================
+TOTAL AMOUNT DUE ($):                                             1449.00
+==========================================================================
+Prompt Payment Rebate (Pay before 15-Nov-2026):                      1420.02
+Late Payment Surcharge (Settled after 24-Nov-2026):                      1470.73
+==========================================================================
+Payment Terms: Due within 15 days of issue date.
+Thank you for choosing Voltaic Energy. Conserve energy for a greener tomorrow!
+==========================================================================

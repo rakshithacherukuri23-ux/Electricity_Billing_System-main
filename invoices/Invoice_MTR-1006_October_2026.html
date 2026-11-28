@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice INV-COM-01008 - TechnoSoft IT Park</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #0f172a;
+            margin: 0;
+            padding: 30px 15px;
+            color: #1f2937;
+        }
+        .print-toolbar {
+            max-width: 820px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+        .btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+        .btn-outline {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #334155;
+        }
+        .btn-outline:hover { background: #1e293b; color: white; }
+        .invoice-card {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: white;
+            padding: 36px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .brand h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .brand p {
+            margin: 4px 0 0 0;
+            font-size: 13px;
+            opacity: 0.85;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .header-meta {
+            text-align: right;
+        }
+        .invoice-tag {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .body-content {
+            padding: 36px 40px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+        .meta-col h4 {
+            margin: 0 0 4px 0;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #64748b;
+        }
+        .meta-col p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .customer-card {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .cust-details h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            color: #0f172a;
+        }
+        .badge-cat {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .usage-bar-card {
+            margin-bottom: 24px;
+            background: #fdfdfd;
+            border: 1px solid #e2e8f0;
+            padding: 16px 20px;
+            border-radius: 10px;
+        }
+        .usage-bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .bar-container {
+            display: flex;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+        th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            padding: 12px 14px;
+            border-bottom: 2px solid #cbd5e1;
+            text-align: left;
+        }
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+        .totals-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 28px;
+            margin-top: 10px;
+        }
+        .notes-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+        .totals-table {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+        }
+        .t-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+            color: #475569;
+        }
+        .grand-total-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-top: 14px;
+        }
+        .grand-total-box span {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+        }
+        .grand-total-box h2 {
+            margin: 0;
+            font-size: 26px;
+            color: #38bdf8;
+            font-weight: 800;
+        }
+        .remittance-stub {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 2px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .barcode-box {
+            font-family: monospace;
+            letter-spacing: 4px;
+            font-size: 14px;
+            background: #f1f5f9;
+            padding: 8px 14px;
+            border-radius: 6px;
+            color: #1e293b;
+            font-weight: 700;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .print-toolbar { display: none; }
+            .invoice-card { box-shadow: none; border: none; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-toolbar">
+        <a href="javascript:history.back()" class="btn btn-outline" style="text-decoration:none;">&larr; Back to App</a>
+        <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+
+    <div class="invoice-card">
+        <div class="header">
+            <div class="brand">
+                <div class="logo-icon">⚡</div>
+                <div>
+                    <h1>VOLTAIC UTILITIES</h1>
+                    <p>Clean Power & Grid Operations</p>
+                </div>
+            </div>
+            <div class="header-meta">
+                <div class="invoice-tag">INV-COM-01008</div>
+                <div style="font-size: 12px; opacity: 0.85;">TAX INVOICE / STATEMENT</div>
+            </div>
+        </div>
+
+        <div class="body-content">
+            <div class="meta-grid">
+                <div class="meta-col">
+                    <h4>Bill Issue Date</h4>
+                    <p>09-Nov-2026</p>
+                </div>
+                <div class="meta-col">
+                    <h4>Payment Due Date</h4>
+                    <p style="color: #dc2626;">24-Nov-2026</p>
+                </div>
+                <div class="meta-col">
+                    <h4>Billing Period</h4>
+                    <p>October 2026</p>
+                </div>
+                <div class="meta-col">
+                    <h4>Account Status</h4>
+                    <p style="color: #16a34a;">Active / Verified</p>
+                </div>
+            </div>
+
+            <div class="customer-card">
+                <div class="cust-details">
+                    <span class="badge-cat">COMMERCIAL / INDUSTRIAL</span>
+                    <h3 style="margin-top: 8px;">TechnoSoft IT Park</h3>
+                    <p style="margin: 2px 0; color: #64748b; font-size: 13px;">Consumer ID / Meter No: <strong>MTR-1006</strong></p>
+                    <p style="margin: 2px 0; color: #64748b; font-size: 13px;">Service Connection: Metropolitan Grid Substation 04</p>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">Energy Efficiency Assessment</div>
+                    <span style="background:#fffbeb; color:#b45309; padding:4px 10px; border-radius:6px; font-weight:600; font-size:12px;">⚠️ High Consumption Load</span>
+                    <div style="margin-top: 12px; font-size: 24px; font-weight: 800; color: #0f172a;">
+                        1250.0 <span style="font-size: 14px; font-weight: 500; color: #64748b;">kWh</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usage-bar-card">
+                <div class="usage-bar-header">
+                    <span>Progressive Tier Slab Distribution</span>
+                    <span>Total Billed: 1250.00 kWh</span>
+                </div>
+                <div class="bar-container">
+                    
+                <div style="width: 8.0%; background: #10b981; height: 10px;" title="Tier 1 (0 - 100 units): 100.0 kWh (8%)"></div>
+                
+                <div style="width: 16.0%; background: #3b82f6; height: 10px;" title="Tier 2 (100 - 300 units): 200.0 kWh (16%)"></div>
+                
+                <div style="width: 16.0%; background: #f59e0b; height: 10px;" title="Tier 3 (300 - 500 units): 200.0 kWh (16%)"></div>
+                
+                <div style="width: 60.0%; background: #ef4444; height: 10px;" title="Tier 4 (> 500 units): 750.0 kWh (60%)"></div>
+                
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Consumption Bracket</th>
+                        <th style="text-align: right;">Units Consumed</th>
+                        <th style="text-align: right;">Tariff Rate</th>
+                        <th style="text-align: right;">Tier Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ['\n            <tr>\n                <td><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981; margin-right:8px;"></span>Tier 1 (0 - 100 units)</td>\n                <td style="text-align: right; font-weight: 500;">100.00 kWh</td>\n                <td style="text-align: right; color: #4b5563;">$5.50</td>\n                <td style="text-align: right; font-weight: 700; color: #111827;">$550.00</td>\n            </tr>\n            ', '\n            <tr>\n                <td><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#3b82f6; margin-right:8px;"></span>Tier 2 (100 - 300 units)</td>\n                <td style="text-align: right; font-weight: 500;">200.00 kWh</td>\n                <td style="text-align: right; color: #4b5563;">$7.50</td>\n                <td style="text-align: right; font-weight: 700; color: #111827;">$1500.00</td>\n            </tr>\n            ', '\n            <tr>\n                <td><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f59e0b; margin-right:8px;"></span>Tier 3 (300 - 500 units)</td>\n                <td style="text-align: right; font-weight: 500;">200.00 kWh</td>\n                <td style="text-align: right; color: #4b5563;">$10.00</td>\n                <td style="text-align: right; font-weight: 700; color: #111827;">$2000.00</td>\n            </tr>\n            ', '\n            <tr>\n                <td><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#ef4444; margin-right:8px;"></span>Tier 4 (> 500 units)</td>\n                <td style="text-align: right; font-weight: 500;">750.00 kWh</td>\n                <td style="text-align: right; color: #4b5563;">$13.00</td>\n                <td style="text-align: right; font-weight: 700; color: #111827;">$9750.00</td>\n            </tr>\n            ']
+                </tbody>
+            </table>
+
+            <div class="totals-grid">
+                <div class="notes-card">
+                    <strong>Payment Information & Remittance:</strong>
+                    <p style="margin: 6px 0;">Please ensure payment is settled on or before <strong>24-Nov-2026</strong> to maintain uninterrupted power delivery.</p>
+                    <p style="margin: 6px 0;">Direct wire transfers or online auto-debit payments reference: <strong>INV-COM-01008</strong>.</p>
+                    <p style="margin: 6px 0;">For 24/7 technical customer support or outage reporting, dial <strong>1-800-VOLTAIC</strong>.</p>
+                </div>
+                <div class="totals-table">
+                    <div class="t-row">
+                        <span>Energy Charges Subtotal:</span>
+                        <span>$13800.00</span>
+                    </div>
+                    <div class="t-row">
+                        <span>Base Infrastructure Charge:</span>
+                        <span>$150.00</span>
+                    </div>
+                    <div class="t-row">
+                        <span>Net Subtotal:</span>
+                        <span>$13950.00</span>
+                    </div>
+                    <div class="t-row">
+                        <span>Electricity Duty / Tax (10.0%):</span>
+                        <span>$1395.00</span>
+                    </div>
+                    <div class="grand-total-box">
+                        <div>
+                            <span>Total Due</span>
+                            <div style="font-size: 11px; opacity: 0.7;">INCLUDES ALL TAXES</div>
+                        </div>
+                        <h2>$15345.00</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="remittance-stub">
+                <div>
+                    <strong>VOLTAIC ENERGY REMITTANCE ADVICE</strong><br>
+                    <span>Meter: MTR-1006 | Invoice: INV-COM-01008 | Due: 24-Nov-2026</span>
+                </div>
+                <div class="barcode-box">
+                    ||| | |||| || ||||| |||||
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

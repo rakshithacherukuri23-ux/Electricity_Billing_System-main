@@ -1,0 +1,9 @@
+InvoiceNumber,MeterNumber,CustomerName,Category,BillingMonth,UnitsConsumed,EnergyCharges,FixedCharge,TaxAmount,TotalPayable
+INV-DOM-01003,MTR-1001,John Doe,Domestic,October 2026,85.00,255.00,50.00,15.25,320.25
+INV-COM-01004,MTR-1002,Apex Manufacturing Ltd,Commercial,October 2026,650.00,6000.00,150.00,615.00,6765.00
+INV-DOM-01005,MTR-1003,Priya Sharma,Domestic,October 2026,245.00,952.50,50.00,50.12,1052.62
+INV-COM-01006,MTR-1004,City Supermarket,Commercial,October 2026,320.00,2250.00,150.00,240.00,2640.00
+INV-DOM-01007,MTR-1005,Michael Brown,Domestic,October 2026,520.00,2660.00,50.00,135.50,2845.50
+INV-COM-01008,MTR-1006,TechnoSoft IT Park,Commercial,October 2026,1250.00,13800.00,150.00,1395.00,15345.00
+INV-COM-01009,MTR-1007,Oakridge Medical Center,Commercial,October 2026,980.00,10290.00,150.00,1044.00,11484.00
+INV-DOM-01010,MTR-1008,Elena Rostova,Domestic,October 2026,175.00,637.50,50.00,34.38,721.88

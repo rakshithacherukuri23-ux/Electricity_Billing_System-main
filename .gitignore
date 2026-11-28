@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Java build files
+target/
+*.class
+
+# Databases and generated data
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated billing data
+data/billing_ledger.csv
+
+# Environment secrets
+.env
+
+# IDE
+.vscode/
